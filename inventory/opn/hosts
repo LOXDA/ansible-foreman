@@ -46,28 +46,3 @@ tfm_proxy_salt
 
 [tfm_puppet]
 tfm-puppet.foreman.opn.lab      opn_flavor=m2.medium opn_image=Debian-12
-
-[monitoring:vars]
-ansible_user=debian
-opn_autoip=false
-opn_project=app-monitoring
-opn_network=MONITORING
-opn_sg=ALLOW_ALL
-
-[monitoring:children]
-monitoring_db
-monitoring_web
-monitoring_app
-monitoring_sat
-
-[monitoring_db]
-mon-db.monitoring.opn.lab          opn_flavor=m2.medium opn_image=Debian-12
-
-[monitoring_web]
-mon-web.monitoring.opn.lab         opn_flavor=m2.medium opn_image=Debian-12
-
-[monitoring_app]
-mon-app.monitoring.opn.lab         opn_flavor=m2.medium opn_image=Debian-12
-
-[monitoring_sat]
-mon-sat.monitoring.opn.lab         opn_flavor=m2.medium opn_image=Debian-12

@@ -74,11 +74,9 @@ Then a **provisioning step** (`foreman-custom`) configures everything through th
 │   ├── create_instance.yml         # Create OpenStack VMs (cloud-init)
 │   ├── deploy_dns.yml              # BIND servers
 │   ├── deploy_ldap.yml             # OpenLDAP servers
-│   ├── deploy_monitoring.yml       # Icinga2 stack (db/web/app/sat)
 │   ├── deploy_guacamole.yml        # Guacamole remote access
 │   ├── upgrade.yml                 # APT upgrade + reboot if required
-│   ├── foreman/                    # One playbook per stack layer + provisioning
-│   └── monitoring/                 # Icinga2 server & agent playbooks
+│   └── foreman/                    # One playbook per stack layer + provisioning
 ├── roles/                          # Git submodules
 │   ├── foreman-app/                # Foreman application role
 │   ├── foreman-db/                 # PostgreSQL role
@@ -194,7 +192,6 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 |------|---------|
 | Full deploy + provisioning | `./run_prov.sh` |
 | Upgrade (APT + reboot if needed) | `ansible-playbook -i inventory/opn playbooks/upgrade.yml` |
-| Deploy monitoring agents | `ansible-playbook -i inventory/opn playbooks/monitoring/monitoring_agent.yml` |
 | Create a host in Foreman (OpenStack) | `playbooks/create_hosts_openstack.sh` |
 | Create a host in Foreman (VMware) | `ansible-playbook playbooks/create_hosts_vmware.yml` |
 | Generate playbook graphs | `./generatesvg.sh` |
@@ -203,15 +200,15 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 
 - **DNS** — `deploy_dns.yml` (BIND via `ansible-role-bind`)
 - **LDAP** — `deploy_ldap.yml` (OpenLDAP via `ansible-openldap`, schemas under `files/openldap/`)
-- **Monitoring** — Icinga2 (`icinga.icinga` collection): dedicated `monitoring_{db,web,app,sat}`
-  servers plus agents deployed on every host (`monitoring_agent.yml`)
+- **Monitoring / Icinga2** — les playbooks, hôtes `mon-*` et groupes `monitoring_*` ont été
+  déplacés vers le dépôt [ansible-monitoring](https://github.com/LOXDA/ansible-monitoring)
 - **Remote access** — Guacamole (`deploy_guacamole.yml`)
 - **SSO/Keycloak** — optional integration (reverse-proxy example in `files/apache2_proxy_sso.conf`)
 
 ## Secrets management
 
 - **Ansible Vault** is used throughout: `vault_password_file = .vaultpass` (`ansible.cfg`),
-  dedicated `vault` files in every `group_vars` (all, tfm, monitoring, ldapservers, dns),
+  dedicated `vault` files in every `group_vars` (all, tfm, ldapservers, dns),
   and inline `!vault` strings (e.g. OpenStack compute resource passwords).
 - Reference commands: `files/ANSIBLE_VAULT.md`.
 - **Never commit plain-text credentials** — always use Ansible Vault, environment variables
@@ -222,12 +219,12 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 See `requirements.txt` (Ansible, ansible-lint, psycopg2, dnspython, passlib, openstacksdk)
 and `requirements.yml` for the collections and Galaxy roles:
 
-- Collections: `community.general`, `community.postgresql`, `community.mysql`,
-  `community.crypto`, `devsec.hardening`, `theforeman.foreman`, `theforeman.operations`,
-  `openstack.cloud`, `icinga.icinga`, `middleware_automation.keycloak`
-- Roles: `geerlingguy.mysql`, `geerlingguy.apache`, `bertvv/ansible-role-bind`,
-  `robertdebock/ansible-role-grub`, `criecm/ansible-role-openldap`,
-  `ajanis/ansible-openldap`, `gcoop-libre/ansible-role-deploy-git-repos`
+- Collections: `community.general`, `community.postgresql`, `community.crypto`,
+  `devsec.hardening`, `theforeman.foreman`, `theforeman.operations`, `openstack.cloud`,
+  `icinga.icinga`, `middleware_automation.keycloak`
+- Roles: `bertvv/ansible-role-bind`, `robertdebock/ansible-role-grub`,
+  `criecm/ansible-role-openldap`, `ajanis/ansible-openldap`,
+  `gcoop-libre/ansible-role-deploy-git-repos`
 
 ## Troubleshooting
 
@@ -238,8 +235,6 @@ and `requirements.yml` for the collections and Galaxy roles:
 - **Submodule errors** → `./run_update.sh` or
   `git submodule update --init --recursive --remote`.
 - **psycopg2 build failure** → install `libpq-dev` on the control host.
-- **Icinga2 zones not joining** → check the agent playbook variables
-  (`icinga2_constants.TicketSalt`, `groups['monitoring_app']`) and `.icinga-server-ticketsalt`.
 - **Dry run** → always validate with `ansible-playbook --check` before destructive changes.
 
 ## Playbook graphs

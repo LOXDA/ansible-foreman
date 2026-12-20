@@ -1,7 +1,0 @@
----
-
-- hosts: monitoring_sat
-  become: true
-  roles:
-    - icinga.icinga.repos
-    - icinga.icinga.icinga2

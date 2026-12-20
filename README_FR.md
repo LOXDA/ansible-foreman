@@ -74,11 +74,9 @@ Puis une étape de **provisioning** (`foreman-custom`) configure l'ensemble via 
 │   ├── create_instance.yml         # Création des VM OpenStack (cloud-init)
 │   ├── deploy_dns.yml              # Serveurs BIND
 │   ├── deploy_ldap.yml             # Serveurs OpenLDAP
-│   ├── deploy_monitoring.yml       # Stack Icinga2 (db/web/app/sat)
 │   ├── deploy_guacamole.yml        # Accès distant Guacamole
 │   ├── upgrade.yml                 # Upgrade APT + reboot si nécessaire
-│   ├── foreman/                    # Un playbook par couche du stack + provisioning
-│   └── monitoring/                 # Playbooks serveurs & agents Icinga2
+│   └── foreman/                    # Un playbook par couche du stack + provisioning
 ├── roles/                          # Submodules Git
 │   ├── foreman-app/                # Rôle application Foreman
 │   ├── foreman-db/                 # Rôle PostgreSQL
@@ -195,7 +193,6 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 |----------|----------|
 | Déploiement + provisioning complet | `./run_prov.sh` |
 | Upgrade (APT + reboot si nécessaire) | `ansible-playbook -i inventory/opn playbooks/upgrade.yml` |
-| Déployer les agents de monitoring | `ansible-playbook -i inventory/opn playbooks/monitoring/monitoring_agent.yml` |
 | Créer un hôte dans Foreman (OpenStack) | `playbooks/create_hosts_openstack.sh` |
 | Créer un hôte dans Foreman (VMware) | `ansible-playbook playbooks/create_hosts_vmware.yml` |
 | Générer les graphes des playbooks | `./generatesvg.sh` |
@@ -206,8 +203,8 @@ En plus du stack Foreman, le dépôt automatise l'écosystème environnant :
 
 - **DNS** — `deploy_dns.yml` (BIND via `ansible-role-bind`)
 - **LDAP** — `deploy_ldap.yml` (OpenLDAP via `ansible-openldap`, schémas sous `files/openldap/`)
-- **Monitoring** — Icinga2 (collection `icinga.icinga`): serveurs dédiés
-  `monitoring_{db,web,app,sat}` plus agents déployés sur chaque hôte (`monitoring_agent.yml`)
+- **Monitoring / Icinga2** — les playbooks, hôtes `mon-*` et groupes `monitoring_*` ont été
+  déplacés vers le dépôt [ansible-monitoring](https://github.com/LOXDA/ansible-monitoring)
 - **Accès distant** — Guacamole (`deploy_guacamole.yml`)
 - **SSO/Keycloak** — intégration optionnelle (exemple de reverse-proxy dans
   `files/apache2_proxy_sso.conf`)
@@ -215,7 +212,7 @@ En plus du stack Foreman, le dépôt automatise l'écosystème environnant :
 ## Gestion des secrets
 
 - **Ansible Vault** est utilisé partout : `vault_password_file = .vaultpass` (`ansible.cfg`),
-  fichiers `vault` dédiés dans chaque `group_vars` (all, tfm, monitoring, ldapservers, dns),
+  fichiers `vault` dédiés dans chaque `group_vars` (all, tfm, ldapservers, dns),
   et chaînes inline `!vault` (ex. mots de passe des compute resources OpenStack).
 - Commandes de référence : `files/ANSIBLE_VAULT.md`.
 - **Ne jamais commiter d'identifiants en clair** — toujours utiliser Ansible Vault, des
@@ -226,12 +223,12 @@ En plus du stack Foreman, le dépôt automatise l'écosystème environnant :
 Voir `requirements.txt` (Ansible, ansible-lint, psycopg2, dnspython, passlib, openstacksdk)
 et `requirements.yml` pour les collections et rôles Galaxy :
 
-- Collections : `community.general`, `community.postgresql`, `community.mysql`,
-  `community.crypto`, `devsec.hardening`, `theforeman.foreman`, `theforeman.operations`,
-  `openstack.cloud`, `icinga.icinga`, `middleware_automation.keycloak`
-- Rôles : `geerlingguy.mysql`, `geerlingguy.apache`, `bertvv/ansible-role-bind`,
-  `robertdebock/ansible-role-grub`, `criecm/ansible-role-openldap`,
-  `ajanis/ansible-openldap`, `gcoop-libre/ansible-role-deploy-git-repos`
+- Collections : `community.general`, `community.postgresql`, `community.crypto`,
+  `devsec.hardening`, `theforeman.foreman`, `theforeman.operations`, `openstack.cloud`,
+  `icinga.icinga`, `middleware_automation.keycloak`
+- Rôles : `bertvv/ansible-role-bind`, `robertdebock/ansible-role-grub`,
+  `criecm/ansible-role-openldap`, `ajanis/ansible-openldap`,
+  `gcoop-libre/ansible-role-deploy-git-repos`
 
 ## Dépannage
 
@@ -242,8 +239,6 @@ et `requirements.yml` pour les collections et rôles Galaxy :
 - **Erreurs de submodules** → `./run_update.sh` ou
   `git submodule update --init --recursive --remote`.
 - **Échec de compilation psycopg2** → installer `libpq-dev` sur le poste de contrôle.
-- **Zones Icinga2 qui ne rejoignent pas** → vérifier les variables du playbook agent
-  (`icinga2_constants.TicketSalt`, `groups['monitoring_app']`) et `.icinga-server-ticketsalt`.
 - **Dry run** → toujours valider avec `ansible-playbook --check` avant tout changement
   destructif.
 

@@ -114,7 +114,7 @@ _salt_test: false
 
 monitoring_icinga2:
   enabled: 'false'
-  server: "{{ groups['monitoring_app'][0] }}"
+  server: mon-app.monitoring.opn.lab
   verify_ssl: 'true'
   api_port: 5665
   api_user: root

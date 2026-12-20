@@ -3,7 +3,6 @@
 collections:
   - name: community.general
   - name: community.postgresql
-  - name: community.mysql
   - name: community.crypto
   - name: devsec.hardening
   - name: theforeman.foreman
@@ -19,8 +18,6 @@ collections:
   # - name: cisco.nxos
 
 roles:
-  - name: geerlingguy.mysql
-  - name: geerlingguy.apache
   - name: ansible-role-bind
     src: https://github.com/bertvv/ansible-role-bind.git
   - name: ansible-role-grub

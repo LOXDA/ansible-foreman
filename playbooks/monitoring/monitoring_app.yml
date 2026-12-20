@@ -1,7 +1,0 @@
----
-
-- hosts: monitoring_app
-  become: true
-  roles:
-    - icinga.icinga.repos
-    - icinga.icinga.icinga2
