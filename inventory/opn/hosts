@@ -1,9 +1,6 @@
 ; [mutu]
 ; m0
 
-[ldapservers]
-ldap1.opn.lab ansible_host=192.168.133.246
-
 [sso]
 sso.opn.lab ansible_host=192.168.133.245
 
