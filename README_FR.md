@@ -72,7 +72,6 @@ Puis une étape de **provisioning** (`foreman-custom`) configure l'ensemble via 
 ├── playbooks/
 │   ├── deploy_foreman.yml          # Point d'entrée du déploiement complet
 │   ├── create_instance.yml         # Création des VM OpenStack (cloud-init)
-│   ├── deploy_guacamole.yml        # Accès distant Guacamole
 │   ├── upgrade.yml                 # Upgrade APT + reboot si nécessaire
 │   └── foreman/                    # Un playbook par couche du stack + provisioning
 ├── roles/                          # Submodules Git
@@ -202,7 +201,7 @@ En plus du stack Foreman, le dépôt automatise l'écosystème environnant :
 - **LDAP** — servi par le dépôt dédié [ansible-ldap](https://github.com/LOXDA/ansible-ldap) (OpenLDAP via `mrlesmithjr/ansible-openldap`)
 - **Monitoring / Icinga2** — les playbooks, hôtes `mon-*` et groupes `monitoring_*` ont été
   déplacés vers le dépôt [ansible-monitoring](https://github.com/LOXDA/ansible-monitoring)
-- **Accès distant** — Guacamole (`deploy_guacamole.yml`)
+- **Accès distant** — servi par le dépôt dédié [ansible-guacamole](https://github.com/LOXDA/ansible-guacamole) (Apache Guacamole via `mrlesmithjr/ansible-guacamole`)
 - **SSO/Keycloak** — intégration optionnelle (exemple de reverse-proxy dans
   `files/apache2_proxy_sso.conf`)
 

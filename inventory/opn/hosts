@@ -4,9 +4,6 @@
 [sso]
 sso.opn.lab ansible_host=192.168.133.245
 
-[guac]
-guac.opn.lab ansible_host=192.168.133.243
-
 [smtp]
 smtp.opn.lab ansible_host=192.168.133.244
 
