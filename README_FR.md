@@ -84,7 +84,7 @@ Puis une étape de **provisioning** (`foreman-custom`) configure l'ensemble via 
 │   ├── foreman-proxy/              # Rôle Smart Proxy
 │   └── foreman-custom/             # Rôle de provisioning via l'API Foreman
 ├── inventory/
-│   ├── opn/ lab5/ mgmt/            # Inventaires par environnement
+│   ├── opn/ mgmt/                  # Inventaires par environnement
 │   ├── foreman.yaml                # Inventaire dynamique (plugin Foreman)
 │   ├── openstack.yaml              # Inventaire dynamique (OpenStack)
 │   └── vault                       # Secrets chiffrés partagés
@@ -185,7 +185,7 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 ```
 
 > **Remarque** : le nom d'inventaire `opn` est un exemple — le même flux s'applique à
-> `lab5`, `mgmt`, etc.
+> `mgmt`, etc.
 
 ## Tâches courantes
 

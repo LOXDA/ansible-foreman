@@ -84,7 +84,7 @@ Then a **provisioning step** (`foreman-custom`) configures everything through th
 │   ├── foreman-proxy/              # Smart Proxy role
 │   └── foreman-custom/             # Foreman API provisioning role
 ├── inventory/
-│   ├── opn/ lab5/ mgmt/            # Environment-specific inventories
+│   ├── opn/ mgmt/                  # Environment-specific inventories
 │   ├── foreman.yaml                # Dynamic inventory (Foreman plugin)
 │   ├── openstack.yaml              # Dynamic inventory (OpenStack)
 │   └── vault                       # Shared encrypted secrets
@@ -184,7 +184,7 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags proxy,oauth,fixdhcp
 ```
 
-> **Note**: the inventory name `opn` is an example — the same flow applies to `lab5`, `mgmt`, etc.
+> **Note**: the inventory name `opn` is an example — the same flow applies to `mgmt`, etc.
 
 ## Common tasks
 
