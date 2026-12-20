@@ -72,7 +72,6 @@ Puis une étape de **provisioning** (`foreman-custom`) configure l'ensemble via 
 ├── playbooks/
 │   ├── deploy_foreman.yml          # Point d'entrée du déploiement complet
 │   ├── create_instance.yml         # Création des VM OpenStack (cloud-init)
-│   ├── deploy_dns.yml              # Serveurs BIND
 │   ├── deploy_ldap.yml             # Serveurs OpenLDAP
 │   ├── deploy_guacamole.yml        # Accès distant Guacamole
 │   ├── upgrade.yml                 # Upgrade APT + reboot si nécessaire
@@ -201,7 +200,6 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 
 En plus du stack Foreman, le dépôt automatise l'écosystème environnant :
 
-- **DNS** — `deploy_dns.yml` (BIND via `ansible-role-bind`)
 - **LDAP** — `deploy_ldap.yml` (OpenLDAP via `ansible-openldap`, schémas sous `files/openldap/`)
 - **Monitoring / Icinga2** — les playbooks, hôtes `mon-*` et groupes `monitoring_*` ont été
   déplacés vers le dépôt [ansible-monitoring](https://github.com/LOXDA/ansible-monitoring)
@@ -212,7 +210,7 @@ En plus du stack Foreman, le dépôt automatise l'écosystème environnant :
 ## Gestion des secrets
 
 - **Ansible Vault** est utilisé partout : `vault_password_file = .vaultpass` (`ansible.cfg`),
-  fichiers `vault` dédiés dans chaque `group_vars` (all, tfm, ldapservers, dns),
+  fichiers `vault` dédiés dans chaque `group_vars` (all, tfm, ldapservers),
   et chaînes inline `!vault` (ex. mots de passe des compute resources OpenStack).
 - Commandes de référence : `files/ANSIBLE_VAULT.md`.
 - **Ne jamais commiter d'identifiants en clair** — toujours utiliser Ansible Vault, des
@@ -226,7 +224,7 @@ et `requirements.yml` pour les collections et rôles Galaxy :
 - Collections : `community.general`, `community.postgresql`, `community.crypto`,
   `devsec.hardening`, `theforeman.foreman`, `theforeman.operations`, `openstack.cloud`,
   `icinga.icinga`, `middleware_automation.keycloak`
-- Rôles : `bertvv/ansible-role-bind`, `robertdebock/ansible-role-grub`,
+- Rôles : `robertdebock/ansible-role-grub`,
   `criecm/ansible-role-openldap`, `ajanis/ansible-openldap`,
   `gcoop-libre/ansible-role-deploy-git-repos`
 

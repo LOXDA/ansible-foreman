@@ -1,7 +1,5 @@
 ; [mutu]
 ; m0
-; [dns]
-; ns1
 
 [ldapservers]
 ldap1.opn.lab ansible_host=192.168.133.246

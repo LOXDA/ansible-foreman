@@ -18,8 +18,6 @@ collections:
   # - name: cisco.nxos
 
 roles:
-  - name: ansible-role-bind
-    src: https://github.com/bertvv/ansible-role-bind.git
   - name: ansible-role-grub
     src: https://github.com/robertdebock/ansible-role-grub.git
   - name: ansible-role-openldap

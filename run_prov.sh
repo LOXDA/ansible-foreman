@@ -4,7 +4,6 @@ git pull --rebase
 git submodule update --remote
 
 # prepare
-# ansible-playbook -i inventory/opn playbooks/deploy_dns.yml
 # ansible-playbook -i inventory/opn playbooks/deploy_ldap.yml
 
 # deploy theforeman

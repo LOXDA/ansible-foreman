@@ -72,7 +72,6 @@ Then a **provisioning step** (`foreman-custom`) configures everything through th
 ├── playbooks/
 │   ├── deploy_foreman.yml          # End-to-end deployment entry point
 │   ├── create_instance.yml         # Create OpenStack VMs (cloud-init)
-│   ├── deploy_dns.yml              # BIND servers
 │   ├── deploy_ldap.yml             # OpenLDAP servers
 │   ├── deploy_guacamole.yml        # Guacamole remote access
 │   ├── upgrade.yml                 # APT upgrade + reboot if required
@@ -198,7 +197,6 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 
 ## Supporting services
 
-- **DNS** — `deploy_dns.yml` (BIND via `ansible-role-bind`)
 - **LDAP** — `deploy_ldap.yml` (OpenLDAP via `ansible-openldap`, schemas under `files/openldap/`)
 - **Monitoring / Icinga2** — les playbooks, hôtes `mon-*` et groupes `monitoring_*` ont été
   déplacés vers le dépôt [ansible-monitoring](https://github.com/LOXDA/ansible-monitoring)
@@ -208,7 +206,7 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 ## Secrets management
 
 - **Ansible Vault** is used throughout: `vault_password_file = .vaultpass` (`ansible.cfg`),
-  dedicated `vault` files in every `group_vars` (all, tfm, ldapservers, dns),
+  dedicated `vault` files in every `group_vars` (all, tfm, ldapservers),
   and inline `!vault` strings (e.g. OpenStack compute resource passwords).
 - Reference commands: `files/ANSIBLE_VAULT.md`.
 - **Never commit plain-text credentials** — always use Ansible Vault, environment variables
@@ -222,7 +220,7 @@ and `requirements.yml` for the collections and Galaxy roles:
 - Collections: `community.general`, `community.postgresql`, `community.crypto`,
   `devsec.hardening`, `theforeman.foreman`, `theforeman.operations`, `openstack.cloud`,
   `icinga.icinga`, `middleware_automation.keycloak`
-- Roles: `bertvv/ansible-role-bind`, `robertdebock/ansible-role-grub`,
+- Roles: `robertdebock/ansible-role-grub`,
   `criecm/ansible-role-openldap`, `ajanis/ansible-openldap`,
   `gcoop-libre/ansible-role-deploy-git-repos`
 
