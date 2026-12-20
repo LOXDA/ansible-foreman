@@ -1,7 +1,0 @@
----
-- name: Playbook for Keycloak Hosts
-  hosts: sso
-  vars:
-    keycloak_admin_password: "VerySafePassword"
-  roles:
-    - middleware_automation.keycloak.keycloak

@@ -11,7 +11,6 @@ collections:
   # - name: vmware.vmware
   # - name: lae.proxmox
   - name: icinga.icinga
-  - name: middleware_automation.keycloak
   # - name: community.hashi_vault
   # - name: netbox.netbox
   # - name: cisco.ios

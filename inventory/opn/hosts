@@ -1,9 +1,6 @@
 ; [mutu]
 ; m0
 
-[sso]
-sso.opn.lab ansible_host=192.168.133.245
-
 [smtp]
 smtp.opn.lab ansible_host=192.168.133.244
 

@@ -202,8 +202,7 @@ En plus du stack Foreman, le dépôt automatise l'écosystème environnant :
 - **Monitoring / Icinga2** — les playbooks, hôtes `mon-*` et groupes `monitoring_*` ont été
   déplacés vers le dépôt [ansible-monitoring](https://github.com/LOXDA/ansible-monitoring)
 - **Accès distant** — servi par le dépôt dédié [ansible-guacamole](https://github.com/LOXDA/ansible-guacamole) (Apache Guacamole via `mrlesmithjr/ansible-guacamole`)
-- **SSO/Keycloak** — intégration optionnelle (exemple de reverse-proxy dans
-  `files/apache2_proxy_sso.conf`)
+- **SSO/Keycloak** — servi par le dépôt dédié [ansible-keycloak](https://github.com/LOXDA/ansible-keycloak) (collection `ansible-middleware/keycloak`)
 
 ## Gestion des secrets
 
@@ -221,7 +220,7 @@ et `requirements.yml` pour les collections et rôles Galaxy :
 
 - Collections : `community.general`, `community.postgresql`, `community.crypto`,
   `devsec.hardening`, `theforeman.foreman`, `theforeman.operations`, `openstack.cloud`,
-  `icinga.icinga`, `middleware_automation.keycloak`
+  `icinga.icinga`
 - Rôles : `robertdebock/ansible-role-grub`,
   `gcoop-libre/ansible-role-deploy-git-repos`
 

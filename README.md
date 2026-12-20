@@ -199,7 +199,7 @@ ansible-playbook -i inventory/opn playbooks/foreman/foreman_proxy.yml  --tags pr
 - **Monitoring / Icinga2** — les playbooks, hôtes `mon-*` et groupes `monitoring_*` ont été
   déplacés vers le dépôt [ansible-monitoring](https://github.com/LOXDA/ansible-monitoring)
 - **Remote access** — served by the dedicated repo [ansible-guacamole](https://github.com/LOXDA/ansible-guacamole) (Apache Guacamole via `mrlesmithjr/ansible-guacamole`)
-- **SSO/Keycloak** — optional integration (reverse-proxy example in `files/apache2_proxy_sso.conf`)
+- **SSO/Keycloak** — served by the dedicated repo [ansible-keycloak](https://github.com/LOXDA/ansible-keycloak) (collection `ansible-middleware/keycloak`)
 
 ## Secrets management
 
@@ -217,7 +217,7 @@ and `requirements.yml` for the collections and Galaxy roles:
 
 - Collections: `community.general`, `community.postgresql`, `community.crypto`,
   `devsec.hardening`, `theforeman.foreman`, `theforeman.operations`, `openstack.cloud`,
-  `icinga.icinga`, `middleware_automation.keycloak`
+  `icinga.icinga`
 - Roles: `robertdebock/ansible-role-grub`,
   `gcoop-libre/ansible-role-deploy-git-repos`
 
